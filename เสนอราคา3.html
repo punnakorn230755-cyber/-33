@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบเสนอราคา - NSP PART CO., LTD.</title>
+<style>
+  body {
+    font-family: 'Sarabun', sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+  }
+  .container {
+    width: 210mm;
+    min-height: 297mm;
+    margin: auto;
+    background: #fff;
+    padding: 20mm;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+  }
+  header img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-right: 20px;
+  }
+  header .company-info h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+  header .company-info p {
+    margin: 2px 0;
+    font-size: 14px;
+  }
+  h2 {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    font-size: 14px;
+  }
+  th {
+    background: #eaeaea;
+  }
+  input, textarea {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 14px;
+  }
+  .form-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .form-section div {
+    width: 48%;
+  }
+  .total-section {
+    margin-top: 15px;
+    text-align: right;
+  }
+  .btn {
+    background: #1976d2;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn:hover {
+    background: #125ea9;
+  }
+  @media print {
+    body { background: white; }
+    .btn { display: none; }
+    .container { box-shadow: none; margin: 0; padding: 10mm; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="https://scontent.fbkk5-7.fna.fbcdn.net/v/t39.30808-1/371034692_1331125157683962_1664982962534067637_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=107&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeGJZAkQRopkzkHyDxc6lCO3blmVPD9Tr3huWZU8P1OveCMCyVWm1YzkBeVHQc2Pvu6gLDRVIRKXpk4R2_fwb4ZR&_nc_ohc=GvAroLMuiSYQ7kNvwHGsqDk&_nc_oc=AdnXzFVAqhAtEPqUue4cW6sCwR0ETK9J_DseAbA1G2SfcTYlVNEw1KUG2hfsq0MXdD3YTFTBV1tBSRafA9RpXS2h&_nc_zt=24&_nc_ht=scontent.fbkk5-7.fna&_nc_gid=2vVxb8p_LtffwGxKSX7aZw&oh=00_AffRLZNddl8uzq6qG_Ise8mu8IOERv4mCbj7nxSKSSL3rg&oe=68EBA7F4" alt="Company Logo">
+      <div class="company-info">
+        <h1>บริษัท NSP PART CO., LTD.</h1>
+        <p>เลขที่ 104 /84 หมู่ที่ 12 ตำบล บางปลา อำเภอบางพลี สมุทรปราการ 10540</p>
+        <p>โทร: 084-557-2333 | อีเมล: narongkorn@nsppart.com</p>
+        <p>เว็บไซต์: www.nsp-part.co.th</p>
+      </div>
+    </header>
+
+    <h2>ใบเสนอราคา (Quotation)</h2>
+
+    <div class="form-section">
+      <div>
+        <label>ชื่อลูกค้า / บริษัท</label>
+        <input type="text" id="customerName">
+        <label>ที่อยู่ลูกค้า</label>
+        <textarea id="customerAddress"></textarea>
+        <label>เบอร์โทร / อีเมล</label>
+        <input type="text" id="customerContact">
+      </div>
+      <div>
+        <label>เลขที่ใบเสนอราคา</label>
+        <input type="text" id="quoteNo">
+        <label>วันที่</label>
+        <input type="date" id="quoteDate">
+        <label>วันหมดอายุ</label>
+        <input type="date" id="expireDate">
+      </div>
+    </div>
+
+    <table id="itemTable">
+      <thead>
+        <tr>
+          <th>ลำดับ</th>
+          <th>รายละเอียด</th>
+          <th>จำนวน</th>
+          <th>หน่วย</th>
+          <th>ราคาต่อหน่วย</th>
+          <th>ราคารวม</th>
+          <th>ลบ</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button class="btn" onclick="addItem()">+ เพิ่มรายการ</button>
+
+    <div class="total-section">
+      <p>ส่วนลด (%) <input type="number" id="discount" value="0" style="width:60px"> </p>
+      <p>VAT (%) <input type="number" id="vat" value="7" style="width:60px"> </p>
+      <p><strong>รวมสุทธิ: <span id="grandTotal">0.00</span> บาท</strong></p>
+    </div>
+
+    <label>หมายเหตุเพิ่มเติม</label>
+    <textarea id="note"></textarea>
+
+    <button class="btn" onclick="window.print()">🖨 พิมพ์ใบเสนอราคา</button>
+  </div>
+
+<script>
+let itemCount = 0;
+function addItem() {
+  const tbody = document.querySelector('#itemTable tbody');
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td>${++itemCount}</td>
+    <td><input type="text" class="desc"></td>
+    <td><input type="number" class="qty" value="1" min="1" onchange="calc()"></td>
+    <td><input type="text" class="unit"></td>
+    <td><input type="number" class="price" value="0" onchange="calc()"></td>
+    <td class="total">0.00</td>
+    <td><button onclick="this.parentElement.parentElement.remove(); calc();">ลบ</button></td>`;
+  tbody.appendChild(row);
+}
+function calc() {
+  let subtotal = 0;
+  document.querySelectorAll('#itemTable tbody tr').forEach(row => {
+    const qty = parseFloat(row.querySelector('.qty').value) || 0;
+    const price = parseFloat(row.querySelector('.price').value) || 0;
+    const total = qty * price;
+    row.querySelector('.total').textContent = total.toFixed(2);
+    subtotal += total;
+  });
+  const discount = parseFloat(document.getElementById('discount').value) || 0;
+  const vat = parseFloat(document.getElementById('vat').value) || 0;
+  const afterDiscount = subtotal - (subtotal * discount / 100);
+  const grand = afterDiscount + (afterDiscount * vat / 100);
+  document.getElementById('grandTotal').textContent = grand.toFixed(2);
+}
+</script>
+</body>
+</html>
